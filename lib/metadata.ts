@@ -3,10 +3,12 @@ import type { Content } from "@/content/types";
 
 export const viewport: Viewport = { themeColor: "#070605", colorScheme: "dark" };
 
+/** The live address. Share previews, canonical and language tags are built from it, so it must be the real domain. */
+export const SITE_URL = "https://www.helenhuangenterprise.com";
+
 export function pageMetadata(c: Content): Metadata {
   return {
-    // Netlify sets URL at build time; no custom domain yet.
-    metadataBase: new URL(process.env.URL ?? "http://localhost:5500"),
+    metadataBase: new URL(SITE_URL),
     title: c.meta.title,
     description: c.meta.description,
     alternates: {

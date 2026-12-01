@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Static export: `next build` writes plain HTML/CSS/JS to out/, which Netlify serves as is.
+// Static export: `next build` writes plain HTML/CSS/JS to out/, served as is by Vercel.
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,

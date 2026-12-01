@@ -1,7 +1,7 @@
 # Helen Huang — Artist Website
 
 Profile site for Helen Huang, Indonesian Mandopop singer. Built with [Next.js](https://nextjs.org) as a
-static export, prototyped on Netlify (no custom domain yet).
+static export, hosted on Vercel at https://www.helenhuangenterprise.com.
 
 ## Run it
 
@@ -14,11 +14,19 @@ npm start         # serve the built out/ locally
 
 Requires Node 20.9 or newer.
 
-## Deploy (Netlify)
+## Deploy (Vercel)
 
-`netlify.toml` is already set up: build command `npm run build`, publish folder `out`.
-Connect the repo in Netlify, or run `npm run build` and drag `out/` into Netlify Drop.
-The site bundles its fonts from Fontsource packages, so the build does not fetch Google Fonts.
+The GitHub repo is connected to Vercel: every push to `main` goes live, other branches get preview links.
+Vercel detects Next.js and serves the static export; there are no build settings to change.
+
+- `vercel.json` sets a one-week browser cache for `public/media/` (hero video, photos).
+- The live address is `SITE_URL` in `lib/metadata.ts`. Share previews, canonical and language tags are
+  built from it, so change it there if the domain ever changes.
+- Domain DNS (Rumahweb): `A @ 216.198.79.1` and `CNAME www` to the value shown in Vercel's Domains page.
+  The bare domain redirects to `www`.
+- The site bundles its fonts from Fontsource packages, so the build does not fetch Google Fonts.
+- `netlify.toml` is left over from the Netlify prototype (helenhuangenterprise.netlify.app); it does nothing
+  on Vercel and can be deleted once that site is shut down.
 
 ## Where things live
 
@@ -44,5 +52,5 @@ Facts come from published sources. Don't add claims about Helen that aren't sour
 
 - [ ] Official MURI logo. `public/media/muri.png` is a stand-in stock image with watermarks; replace before launch.
 - [ ] Performance list. Only the Star Voyager row is real; the bracketed rows are placeholders.
-- [ ] Title of the second album (2024), if it has one.
+- [ ] Analytics / ad tracking (GTM or GA4) once Bliss supplies the IDs.
 - [ ] Instagram link, if Helen wants it added to the Booking social buttons (`SOCIALS` in `content/site.ts`).

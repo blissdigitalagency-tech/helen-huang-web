@@ -140,7 +140,7 @@ export function SitePage({ c }: { c: Content }) {
                         </div>
                       )}
                       <div className="r-note">
-                        {r.ordinal && <span className="r-ord">{r.ordinal}</span>}
+                        {r.ordinal && <span className="r-ord">{r.ordinal} </span>}
                         {r.note}
                       </div>
                     </div>
@@ -214,9 +214,6 @@ export function SitePage({ c }: { c: Content }) {
 
         {/* ===== Booking ===== */}
         <section id="booking" className="section bg-alt contact">
-          <span className="contact-zh" lang="zh" aria-hidden="true">
-            请
-          </span>
           <Glints seed={81} glints={5} dots={20} />
           <div className="wrap contact-inner reveal">
             <Rich as="p" className="kicker" html={c.contact.eyebrow} />
